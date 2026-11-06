@@ -15,7 +15,7 @@ export function ThemeToggle() {
       aria-label="Alternar tema"
       title={theme === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'}
     >
-      {theme === 'light' ? <Moon size={24} /> : <Sun size={24} />}
+      {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
     </button>
   );
 }
