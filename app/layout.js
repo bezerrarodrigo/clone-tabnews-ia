@@ -1,8 +1,8 @@
-import "./globals.css";
-import { ThemeProvider } from "./providers";
-import { ThemeToggle } from "./components/ThemeToggle";
+import './globals.css';
+import { ThemeProvider } from './providers';
+import { ThemeToggle } from './components/ThemeToggle';
 
-export const metadata = { title: "TabNews - Em construção" };
+export const metadata = { title: 'TabNews - Em construção' };
 
 export default function RootLayout({ children }) {
   return (

@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 
-const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
+const ReactConfetti = dynamic(() => import('react-confetti'), { ssr: false });
 
 export function Confetti() {
   const [size, setSize] = useState(null);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (finished || reducedMotion.matches) return;
 
     let resizeFrame;
@@ -29,23 +29,23 @@ export function Confetti() {
     };
     const start = () => {
       update();
-      window.addEventListener("resize", resize);
+      window.addEventListener('resize', resize);
     };
     const stop = () => {
       if (reducedMotion.matches) setFinished(true);
     };
-    const supportsIdleCallback = "requestIdleCallback" in window;
+    const supportsIdleCallback = 'requestIdleCallback' in window;
     const scheduled = supportsIdleCallback
       ? window.requestIdleCallback(start, { timeout: 2000 })
       : window.setTimeout(start, 200);
-    reducedMotion.addEventListener("change", stop);
+    reducedMotion.addEventListener('change', stop);
 
     return () => {
       if (supportsIdleCallback) window.cancelIdleCallback(scheduled);
       else window.clearTimeout(scheduled);
       cancelAnimationFrame(resizeFrame);
-      window.removeEventListener("resize", resize);
-      reducedMotion.removeEventListener("change", stop);
+      window.removeEventListener('resize', resize);
+      reducedMotion.removeEventListener('change', stop);
     };
   }, [finished]);
 
@@ -57,7 +57,7 @@ export function Confetti() {
       numberOfPieces={300}
       recycle={false}
       onConfettiComplete={() => setFinished(true)}
-      style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
+      style={{ position: 'fixed', inset: 0, pointerEvents: 'none' }}
     />
   );
 }
