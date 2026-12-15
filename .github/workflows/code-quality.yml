@@ -29,12 +29,6 @@ jobs:
         id: install
         run: npm ci
 
-      - name: Criar erros intencionais para testar o CI
-        run: |
-          mkdir -p fixtures/code-quality
-          printf 'const module = {};\n\nexport default module;\n' > fixtures/code-quality/lint-error.js
-          printf '{"intentionalFormattingError":true}\n' > fixtures/code-quality/format-error.json
-
       - name: Verificar ESLint
         run: npm run lint
 
