@@ -31,8 +31,12 @@ npm run lint
 npm run format:check
 ```
 
-Nos pull requests, o workflow `ESLint e Prettier` executa essas verificações
-automaticamente no GitHub Actions com Node.js 24 e instalação via `npm ci`.
+Para compilar a aplicação e verificar as respostas da página inicial e de uma
+rota inexistente, execute `npm test`. O servidor de teste é encerrado ao final.
+
+Nos pull requests, o workflow `ESLint, Prettier e testes` executa essas
+verificações e `npm test` automaticamente no GitHub Actions com Node.js 24 e
+instalação via `npm ci`.
 O CI apenas verifica os arquivos, sem aplicar correções, e não instala os hooks
 do Husky.
 

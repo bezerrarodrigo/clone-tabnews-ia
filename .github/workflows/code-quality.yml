@@ -1,4 +1,4 @@
-name: ESLint e Prettier
+name: ESLint, Prettier e testes
 
 on:
   pull_request:
@@ -35,3 +35,27 @@ jobs:
       - name: Verificar Prettier
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
+
+  test:
+    name: Testes de produção
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HUSKY: '0'
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Executar testes
+        run: npm test
