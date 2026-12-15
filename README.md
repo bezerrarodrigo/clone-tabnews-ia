@@ -10,6 +10,26 @@ Use Node.js >=22.22.1 e instale as dependências com:
 npm ci
 ```
 
+### Banco de dados local
+
+Com o Docker e o Docker Compose instalados, copie o arquivo de exemplo e defina
+uma senha local em `.env.development`:
+
+```sh
+cp .env.development.example .env.development
+```
+
+Inicie o PostgreSQL 19.0 com:
+
+```sh
+docker compose up -d
+```
+
+O banco fica disponível em `localhost:5432`, com usuário, senha e nome do banco
+definidos em `.env.development`. Os dados persistem em um volume Docker. Para
+parar o serviço, execute `docker compose down`. As credenciais são aplicadas
+na criação inicial do volume; alterá-las depois não modifica o banco existente.
+
 O script `prepare` configura automaticamente o Husky após a instalação.
 Antes de cada commit, o `lint-staged` verifica somente os arquivos adicionados
 ao staging com `git add`:
@@ -31,8 +51,15 @@ npm run lint
 npm run format:check
 ```
 
-Para compilar a aplicação e verificar as respostas da página inicial e de uma
-rota inexistente, execute `npm test`. O servidor de teste é encerrado ao final.
+O ESLint aplica as regras recomendadas do plugin Vitest aos arquivos de teste.
+
+Com o banco local em execução, use `npm test` para compilar a aplicação e
+executar os testes E2E contra o PostgreSQL real. O servidor de teste é encerrado
+ao final. As credenciais de `.env.development` são carregadas nos testes; em
+produção, forneça as variáveis de ambiente ao processo da aplicação.
+
+A rota `GET /api/v1/status` retorna a data e hora em UTC, a versão do PostgreSQL,
+o limite global de conexões e o número de conexões abertas no banco configurado.
 
 Nos pull requests, o workflow `ESLint, Prettier e testes` executa essas
 verificações e `npm test` automaticamente no GitHub Actions com Node.js 24 e
