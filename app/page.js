@@ -40,11 +40,12 @@ export default function Home() {
     <main className="stage">
       <Confetti />
       <section className="construction">
-        <h1>
+        <h1>Home quebrada intencionalmente</h1>
+        <p>
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
           conteúdos de com valor concreto.
-        </h1>
+        </p>
         <p className="total">
           <Suspense fallback="Carregando total de conteúdos…">
             <TotalConteudos />
