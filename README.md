@@ -31,6 +31,11 @@ npm run lint
 npm run format:check
 ```
 
+Nos pull requests, o workflow `ESLint e Prettier` executa essas verificações
+automaticamente no GitHub Actions com Node.js 24 e instalação via `npm ci`.
+O CI apenas verifica os arquivos, sem aplicar correções, e não instala os hooks
+do Husky.
+
 Configuração baseada na documentação oficial do
 [Husky 9.1.7](https://github.com/typicode/husky/blob/v9.1.7/docs/get-started.md),
 [lint-staged 17.7.0](https://github.com/lint-staged/lint-staged/blob/v17.7.0/README.md),
