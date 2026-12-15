@@ -57,8 +57,3 @@ test('a rota de status retorna a data atual e os dados reais do banco', async ()
     result.rows[0].max_connections,
   );
 });
-
-test('consulta a rota de status', async () => {
-  const response = await fetch(`${inject('baseUrl')}/api/v1/status`);
-  await response.json();
-});

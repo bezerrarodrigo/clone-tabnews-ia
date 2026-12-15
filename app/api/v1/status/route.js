@@ -9,7 +9,7 @@ export async function GET() {
   try {
     await client.connect();
     const result = await client.query(`
-      SELECT current_setting('server_version') || '-incorreta' AS version,
+      SELECT current_setting('server_version') AS version,
              current_setting('max_connections')::integer AS max_connections,
              (SELECT count(*)::integer FROM pg_stat_activity
               WHERE datname = current_database() AND backend_type = 'client backend') AS opened_connections
