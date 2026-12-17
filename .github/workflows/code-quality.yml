@@ -42,6 +42,23 @@ jobs:
     timeout-minutes: 10
     env:
       HUSKY: '0'
+      POSTGRES_USER: tabnews
+      POSTGRES_PASSWORD: teste-local
+      POSTGRES_DB: tabnews
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: tabnews
+          POSTGRES_PASSWORD: teste-local
+          POSTGRES_DB: tabnews
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tabnews -d tabnews"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Obter codigo
         uses: actions/checkout@v7.0.1
