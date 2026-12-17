@@ -30,6 +30,11 @@ definidos em `.env.development`. Os dados persistem em um volume Docker. Para
 parar o serviço, execute `docker compose down`. As credenciais são aplicadas
 na criação inicial do volume; alterá-las depois não modifica o banco existente.
 
+Quando `DATABASE_URL` estiver definida, a aplicação usa essa URL em vez das
+variáveis `POSTGRES_*`. A conexão por URL usa TLS por padrão. Para o Neon na
+Vercel, configure `DATABASE_URL` no ambiente Preview; prefira `sslmode=verify-full`
+na URL para exigir a validação do certificado e do hostname.
+
 O script `prepare` configura automaticamente o Husky após a instalação.
 Antes de cada commit, o `lint-staged` verifica somente os arquivos adicionados
 ao staging com `git add`:
