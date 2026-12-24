@@ -1,7 +1,16 @@
-import { afterAll, beforeAll, beforeEach, expect, inject, test } from 'vitest';
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  expect,
+  inject,
+  test,
+  vi,
+} from 'vitest';
 import { createDatabaseClient } from '../lib/database';
 
 let database;
+const variavelNaoUsada = true;
 
 beforeAll(async () => {
   database = createDatabaseClient();
@@ -14,6 +23,11 @@ beforeEach(async () => {
 
 afterAll(async () => {
   await database?.end();
+});
+
+test('demonstração temporária dos bloqueios', () => {
+  vi.fn();
+  [].forEach(() => expect(true).toBe(true));
 });
 
 test('a página inicial retorna 200 e mostra Em Construção', async () => {
